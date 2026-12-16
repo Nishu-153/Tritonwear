@@ -174,10 +174,21 @@ function showToast(msg) {
 }
 
 // Render Carnage-Style Collection Grid (Hover Swap + Quick Size Add)
+const isTouchOrMobile = () => window.matchMedia('(hover: none), (max-width: 900px)').matches;
+
 function renderCollectionGrid() {
   const items = state.filter === 'all'
     ? COLORWAYS
     : COLORWAYS.filter((c) => c.id === state.filter);
+
+  const quickAddMarkup = (c) => `
+    <div class="quick-add-bar">
+      <span class="quick-add-label">Quick Add</span>
+      <div class="quick-size-row">
+        ${SIZES.map((s) => `<button type="button" class="quick-size-btn" data-quick-add-color="${c.id}" data-quick-add-size="${s.id}">${s.id}</button>`).join('')}
+      </div>
+    </div>
+  `;
 
   collectionGrid.innerHTML = items
     .map(
@@ -187,12 +198,7 @@ function renderCollectionGrid() {
         <span class="product-badge">220 GSM</span>
         <img class="img-primary" src="${c.image}" alt="TRITON 220GSM Oversize Tee in ${c.name}" loading="lazy" />
         <img class="img-secondary" src="${c.hoverImage || c.image}" alt="TRITON ${c.name} back print" loading="lazy" />
-        <div class="quick-add-bar">
-          <span class="quick-add-label">Quick Add</span>
-          <div class="quick-size-row">
-            ${SIZES.map((s) => `<button type="button" class="quick-size-btn" data-quick-add-color="${c.id}" data-quick-add-size="${s.id}">${s.id}</button>`).join('')}
-          </div>
-        </div>
+        ${isTouchOrMobile() ? '' : quickAddMarkup(c)}
       </div>
       <div class="product-info">
         <div class="product-title-row">
@@ -204,6 +210,7 @@ function renderCollectionGrid() {
           <span>${formatLKR(UNIT_PRICE)}</span>
           <button type="button" class="configure-link" data-open-color="${c.id}">View Angles</button>
         </div>
+        ${isTouchOrMobile() ? quickAddMarkup(c) : ''}
       </div>
     </article>
   `
@@ -580,6 +587,60 @@ document.getElementById('openSizeGuideStudio').addEventListener('click', openSiz
 document.getElementById('closeSizeModal').addEventListener('click', closeSizeModalFn);
 sizeModal.addEventListener('click', (e) => {
   if (e.target === sizeModal) closeSizeModalFn();
+});
+
+// Mobile Navigation Drawer
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+const closeMobileNavBtn = document.getElementById('closeMobileNavBtn');
+
+function openMobileNav() {
+  if (!mobileNavDrawer) return;
+  mobileNavBackdrop.hidden = false;
+  mobileNavDrawer.classList.add('open');
+  mobileNavDrawer.setAttribute('aria-hidden', 'false');
+  mobileMenuBtn.setAttribute('aria-expanded', 'true');
+}
+
+function closeMobileNav() {
+  if (!mobileNavDrawer) return;
+  mobileNavBackdrop.hidden = true;
+  mobileNavDrawer.classList.remove('open');
+  mobileNavDrawer.setAttribute('aria-hidden', 'true');
+  mobileMenuBtn.setAttribute('aria-expanded', 'false');
+}
+
+if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileNav);
+if (closeMobileNavBtn) closeMobileNavBtn.addEventListener('click', closeMobileNav);
+if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileNav);
+document.querySelectorAll('#mobileNavDrawer a.mobile-nav-link').forEach((link) => {
+  link.addEventListener('click', closeMobileNav);
+});
+const openSizeGuideMobile = document.getElementById('openSizeGuideMobile');
+if (openSizeGuideMobile) {
+  openSizeGuideMobile.addEventListener('click', () => {
+    closeMobileNav();
+    openSizeModal();
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeMobileNav();
+    closeBag();
+    closeCheckout();
+    closeSizeModalFn();
+  }
+});
+
+let lastTouchMode = isTouchOrMobile();
+window.addEventListener('resize', () => {
+  const currentTouchMode = isTouchOrMobile();
+  if (currentTouchMode !== lastTouchMode) {
+    lastTouchMode = currentTouchMode;
+    renderCollectionGrid();
+  }
 });
 
 // Quick links (hero & footer)

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TRITON — Build For Those Who Never Fold | 220GSM Oversize Streetwear</title>
   <meta name="description" content="TRITON 220GSM heavyweight oversize streetwear tees. Build For Those Who Never Fold. Navy Blue, Light Pink, Sky Blue, White, and Black — LKR 2,300." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,6 +36,14 @@
   <!-- Sticky Minimal Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#collection">Shop All</a>
         <a href="#studio">Configurator</a>
@@ -113,6 +121,36 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow-dark">TRITON // MENU</span>
+        <h3>Build For Those Who Never Fold</h3>
+      </div>
+      <button type="button" class="icon-close" id="closeMobileNavBtn" aria-label="Close navigation menu">✕</button>
+    </div>
+
+    <nav class="mobile-nav-list">
+      <a href="#collection" class="mobile-nav-link">Shop All (Drop 01)</a>
+      <a href="#studio" class="mobile-nav-link">Configurator &amp; Angles</a>
+      <a href="#specs" class="mobile-nav-link">220GSM Craft</a>
+      <a href="#size-guide-section" class="mobile-nav-link">Oversized Size Chart</a>
+      <button type="button" class="mobile-nav-link mobile-nav-btn" id="openSizeGuideMobile">Size Guide Popup</button>
+    </nav>
+
+    <div class="mobile-nav-socials">
+      <span class="eyebrow-dark">Connect &amp; Order</span>
+      <div class="mobile-social-grid">
+        <a href="https://wa.me/94764735264" target="_blank" rel="noopener noreferrer" class="social-pill" data-whatsapp-link>WhatsApp</a>
+        <a href="https://www.instagram.com/tritonclothing.w/" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+        <a href="https://www.tiktok.com/@tritonwearw?_r=1&_t=ZS-9CBsL1EhyMf" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
+        <a href="https://www.facebook.com/share/1A8PtnaiWt/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+      </div>
+    </div>
+  </aside>
 
   <main id="top">
     <!-- Full-Bleed Multi-Panel Campaign Hero (Carnage Style) -->
